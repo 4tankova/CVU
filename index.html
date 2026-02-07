@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Резюме | Юлія Швидченко</title>
+
+<style>
+:root{
+  --bg:#120814;
+  --glass:rgba(255,182,193,0.12);
+  --border:rgba(255,182,193,0.35);
+  --accent:#f472b6;
+  --accent2:#fb7185;
+  --text:#fde8f2;
+  --muted:#f9a8d4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,Segoe UI,Arial,sans-serif;
+  background:radial-gradient(circle at top,#2a0f1f,var(--bg));
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== BALLOONS ===== */
+canvas{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* ===== TOP UI ===== */
+.top-ui{
+  position:fixed;
+  top:20px;
+  right:20px;
+  z-index:10;
+}
+.top-ui button{
+  background:var(--glass);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 16px;
+  border-radius:14px;
+  cursor:pointer;
+  backdrop-filter:blur(14px);
+  transition:.4s;
+}
+.top-ui button:hover{
+  background:var(--accent);
+  color:#2a0f1f;
+}
+
+/* ===== HERO ===== */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+header h1{
+  font-size:clamp(2.6rem,6vw,4.6rem);
+  font-weight:800;
+}
+header span{color:var(--accent)}
+header p{
+  margin-top:15px;
+  font-size:1.2rem;
+  color:var(--muted);
+}
+.rank{
+  margin-top:10px;
+  font-weight:600;
+  letter-spacing:1px;
+}
+.scroll{
+  margin-top:40px;
+  font-size:.9rem;
+  animation:bounce 2s infinite;
+  color:var(--accent);
+}
+
+/* ===== SECTIONS ===== */
+section{padding:80px 10%}
+
+.card{
+  background:var(--glass);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:40px;
+  margin-bottom:60px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 30px 90px rgba(0,0,0,.45);
+  transform:translateY(40px);
+  opacity:0;
+  transition:1s;
+}
+.card.show{
+  transform:none;
+  opacity:1;
+}
+
+h2{
+  font-size:2rem;
+  margin-bottom:30px;
+  color:var(--accent);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:25px;
+}
+
+/* ===== TIMELINE ===== */
+.timeline{
+  border-left:4px solid var(--accent);
+  padding-left:25px;
+}
+.event{margin-bottom:25px}
+.event span{color:var(--muted);font-size:.9rem}
+
+/* ===== LINKS ===== */
+.links a{
+  display:block;
+  margin-bottom:12px;
+  color:var(--accent);
+  text-decoration:none;
+  transition:.3s;
+}
+.links a:hover{
+  color:#fff;
+  transform:translateX(6px);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  text-align:center;
+  padding:40px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+/* ===== PRINT ===== */
+@media print{
+  canvas,.top-ui,.scroll{display:none}
+  body{background:#fff;color:#000}
+  .card{
+    background:#fff;
+    box-shadow:none;
+    border:1px solid #ccc;
+    opacity:1;
+    transform:none;
+  }
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="balloons"></canvas>
+
+<div class="top-ui">
+  <button onclick="window.print()">🖨 PDF</button>
+</div>
+
+<header>
+  <div>
+    <h1>Юлія <span>Швидченко</span></h1>
+    <div class="rank">ЛЕЙТЕНАНТ</div>
+    <p>Заступник командира • ППП • Юридичний напрям</p>
+    <div class="scroll">↓ гортай ↓</div>
+  </div>
+</header>
+
+<section>
+
+<div class="card">
+  <h2>Контактна інформація</h2>
+  <div class="grid">
+    <div>📞 050 026 73 95</div>
+    <div>✉️ shvidchenkoyulia@gmail.com</div>
+    <div>📅 21.02.1987</div>
+    <div>🪖 Служба в ЗСУ з 21.09.2023</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Освіта та досвід</h2>
+  <div class="timeline">
+    <div class="event">
+      <h3>Національна юридична академія ім. Я. Мудрого</h3>
+      <span>2011</span>
+      <p>Вища юридична освіта</p>
+    </div>
+    <div class="event">
+      <h3>Професійний стаж</h3>
+      <span>з 2008 року</span>
+      <p>Юридична та організаційна діяльність</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Військова служба</h2>
+  <div class="timeline">
+    <div class="event">
+      <h3>Заступник командира роти з ППП</h3>
+      <span>з 17.12.2024</span>
+    </div>
+    <div class="event">
+      <h3>Заступник командира батальйону з ППП</h3>
+      <span>з 2025</span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h2>Нагороди</h2>
+  <ul>
+    <li>🏅 Відзнака «За заслуги перед 4 ОТБр» — 2024 рік</li>
+  </ul>
+</div>
+<div class="card">
+  <h2>Розробки та інструменти</h2>
+  <div class="links">
+    <a href="https://4tankova.github.io/test/" target="_blank">🔗 Психологічні тести</a>
+    <a href="https://4tankova.github.io/testing/" target="_blank">🔗 Онлайн тестування</a>
+    <a href="https://4tankova.github.io/SDK/" target="_blank">🔗 Соцдем карта</a>
+  </div>
+</div>
+
+</section>
+
+<footer>
+  © 2026 • Персональне інтерактивне резюме • HTML / CSS / JS
+</footer>
+
+<script>
+// ===== REVEAL =====
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{ if(x.isIntersecting) x.target.classList.add('show'); });
+},{threshold:.3});
+document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+
+// ===== BALLOONS =====
+const canvas=document.getElementById('balloons');
+const ctx=canvas.getContext('2d');
+let w,h,balls=[];
+function resize(){
+  w=canvas.width=innerWidth;
+  h=canvas.height=innerHeight;
+}
+onresize=resize; resize();
+
+for(let i=0;i<60;i++){
+  balls.push({
+    x:Math.random()*w,
+    y:h+Math.random()*h,
+    r:Math.random()*18+12,
+    s:Math.random()*0.6+0.3,
+    o:Math.random()*0.6+0.3
+  });
+}
+
+(function draw(){
+  ctx.clearRect(0,0,w,h);
+  balls.forEach(b=>{
+    b.y-=b.s;
+    if(b.y<-50) b.y=h+50;
+    ctx.beginPath();
+    ctx.arc(b.x,b.y,b.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(244,114,182,${b.o})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>
